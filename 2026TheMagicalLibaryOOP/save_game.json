@@ -1,0 +1,13 @@
+{
+    "name": "Alex",
+    "points": 70,
+    "inventory": [
+        "Ancient Book",
+        "Discovered: Harry Potter",
+        "Discovered: Harry Potter",
+        "Mystery Key",
+        "Magic Flower",
+        "Magic Potion"
+    ],
+    "current_room": "Mystery Room"
+}

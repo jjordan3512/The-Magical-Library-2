@@ -1,0 +1,155 @@
+# lets create The Magical Libary
+# first lets import the libaries we need for this project
+###################### This is our Import section #############################
+# for our GUI we wil use tkinter which is a standard GUI library for python
+# It is very basic and easy to use, a great starter for anyone new to GUI proggramming in python
+import tkinter as tk
+# importing the random ibary to make the magical lbrary do random things
+import random
+################### This is our Import section #############################
+
+###################### Start Classes section #########################
+class Book:
+        #__init__ method is the constructor of the class,
+        # it is called one time for each, object when an object of the class is created
+        # it is called automatically when we create an object of the class
+        def __init__(self, title, author, genre):
+                self.title = title
+                # identifies the name of the book
+                self.author = author
+                # points to the number of pages in the book
+                self.genre = genre
+
+class Library:
+        def __init__(self):
+                self.books = []
+                # Gives the Magical Library a list of books
+                self.book = Book("The Great Gatsby", "F. Scott Fitzgerald", "Fiction")
+                # sets the initial score of the book to 55
+                self.book.score = 55
+                # sets the initial health of the book to 100
+                self.book.health = 100
+
+        # Method to add a book to the library       
+        def add_book(self, book):
+            # when we add a book to the library we will also set the score and health of the book
+            book.score = random.randint(1, 100)
+            book.health = random.randint(1, 100)
+            # keep the user infromed of the score and health of the book
+            # by returning a string that will be displayed in the GUI
+            return f"Added '{book.title}' by {book.author} to the library with score (-{book.score})"
+
+        # new day method to simulate passing of a day for author
+        def new_day(self):
+            # lets have the points rise 15 points per day, but not above 100
+            self.book.score = min(100, self.book.score + 15)
+            # if the health is below 50, decrease the score
+            if self.book.health < 50:
+                self.book.score = max(0, self.book.score - 10)
+                self.book.health = max(0, self.book.health - 10)
+                # lets have the book keeper inform the user of the score and health of the book
+                return f"Book '{self.book.title}' has low health. Score: {self.book.score}, Health: {self.book.health}"
+
+            # lets have the book keeper do a good job of informing the user of the score and health of the book
+            return f"Book '{self.book.title}' is doing well. Score: {self.book.score}, Health: {self.book.health}"
+        # if the book is in good health, we will return a string that will be displayed in the GUI
+        # if the book keeper is doing well, we will return a string that will be displayed in the GUI
+        # lets control how the book keeper informs the user of the score and health of the book
+        def display_book_status(self):
+            if self.book.health < 50:
+                return f"Book '{self.book.title}' is in poor health. Score: {self.book.score}, Health: {self.book.health}"
+            else:
+                return f"Book '{self.book.title}' is in good health. Score: {self.book.score}, Health: {self.book.health}"
+        # if the book is in good health, we will return a string that will be displayed in the GUI
+        # if the book keeper is doing well, we will return a string that will be displayed in the GUI
+        # lets control how the book keeper informs the user of the score and health of the book
+        def display_book_status(self):
+            if self.book.health < 50:
+                return f"Book '{self.book.title}' is in poor health. Score: {self.book.score}, Health: {self.book.health}"
+            else:
+                return f"Book '{self.book.title}' is in good health. Score: {self.book.score}, Health: {self.book.health}"
+   
+    # create a child class for a different types of book
+class MagicalBook(Book):
+        def __init__(self, title, author, genre, magic_level):
+            self.magic_level = magic_level
+            self.title = 100
+            self.author = 100
+            self.genre = 100
+
+        def cast_spell(self):
+            # lets have the magical book cast a spell that will increase the score of the book by 10 points
+            self.score = min(100, self.score + 10)
+            # lets have the magical book cast a spell that will increase the health of the book by 10 points
+            self.health = min(100, self.health + 10)
+            return f"Magical Book '{self.title}' cast a spell! Score: {self.score}, Health: {self.health}"
+
+        class keeper:
+            def __init__(self, name):
+                self.name = name
+                self.books = []
+                # gives the book keeper a list of books
+                self.book = Book("The Great Gatsby", "F. Scott Fitzgerald", "Fiction")
+                # sets the initial score of the book to 55
+                self.book.score = 55
+                # sets the initial health of the book to 100
+                self.book.health = 100
+
+            def add_book(self, book):
+                # when we add a book to the library we will also set the score and health of the book
+                book.score = random.randint(1, 100)
+                book.health = random.randint(1, 100)
+                return f"Added '{book.title}' by {book.author} to the library with score (-{book.score})"
+
+
+        class fiction(Book):
+            def __init__(self, title, author, genre):
+                self.title = title
+                self.author = author
+                self.genre = genre
+        # Lets create a list of fiction books that will be used in the Magical Library
+        class self:
+             ...
+
+        fiction_books = [
+            fiction("1984", "George Orwell", "Dystopian Fiction"),
+            self.fiction("To Kill a Mockingbird", "Harper Lee", "Classic Fiction"),
+            self.fiction("The Catcher in the Rye", "J.D. Salinger", "Coming-of-Age Fiction")
+        ]
+        keeper01 = keeper("John")
+        for book in fiction_books:
+            keeper01.add_book(book)
+
+
+
+       # create and run the GUI for the Magical Library
+class MagicalLibraryGUI:
+    def __init__(self, library):
+        self.library = library
+        self.root = tk.Tk()
+        self.root.title("The Magical Library")
+        self.root.geometry("400x300")
+
+        # Create a label to display the book status
+        self.status_label = tk.Label(self.root, text=self.library.display_book_status())
+        self.status_label.pack(pady=10)
+
+        # Create a button to simulate a new day
+        self.new_day_button = tk.Button(self.root, text="New Day", command=self.new_day)
+        self.new_day_button.pack(pady=10)
+
+        # Create a button to add a new book
+        self.add_book_button = tk.Button(self.root, text="Add Book", command=self.add_book)
+        self.add_book_button.pack(pady=10)
+
+    def new_day(self):
+        status = self.library.new_day()
+        self.status_label.config(text=status)
+
+    def add_book(self):
+        new_book = Book("New Book", "Author Name", "Genre")
+        status = self.library.add_book(new_book)
+        self.status_label.config(text=status)
+
+    def run(self):
+        self.root.mainloop()     
